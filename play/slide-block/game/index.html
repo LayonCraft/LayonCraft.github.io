@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | SlideBlock</title>
+    <title>Unity Web Player | Molaboom</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7751YYDKFF"></script>
@@ -13,6 +13,15 @@
   gtag('js', new Date());
   gtag('config', 'G-7751YYDKFF');
 </script>
+<style id="sb-portrait-9x16">
+  html, body { margin: 0; padding: 0; overflow: hidden }
+  #unity-container.unity-desktop { left: 0; top: 0; right: 0; bottom: 0; margin: auto; transform: none; width: min(100vw, 56.25vh); height: min(100vh, 177.7778vw) }
+  .unity-desktop #unity-canvas { display: block; width: 100% !important; height: 100% !important }
+  .unity-desktop #unity-footer { display: none }
+  @media (min-aspect-ratio: 5569/10000) and (max-aspect-ratio: 5681/10000) {
+    #unity-container.unity-desktop { width: 100vw; height: 100vh }
+  }
+</style>
 </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -27,7 +36,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">SlideBlock</div>
+        <div id="unity-build-title">Molaboom</div>
       </div>
     </div>
     <script>
@@ -59,16 +68,16 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/SlideBlock_1.0.0_RELEASE.loader.js";
+      var loaderUrl = buildUrl + "/SlideBlock_1.1.3_RELEASE.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/SlideBlock_1.0.0_RELEASE.data.unityweb",
-        frameworkUrl: buildUrl + "/SlideBlock_1.0.0_RELEASE.framework.js.unityweb",
-        codeUrl: buildUrl + "/SlideBlock_1.0.0_RELEASE.wasm.unityweb",
+        dataUrl: buildUrl + "/SlideBlock_1.1.3_RELEASE.data.unityweb",
+        frameworkUrl: buildUrl + "/SlideBlock_1.1.3_RELEASE.framework.js.unityweb",
+        codeUrl: buildUrl + "/SlideBlock_1.1.3_RELEASE.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "LayonStudio",
-        productName: "SlideBlock",
-        productVersion: "1.0.0",
+        productName: "Molaboom",
+        productVersion: "1.1.3",
         showBanner: unityShowBanner,
       };
 
@@ -104,11 +113,9 @@
 
 
       } else {
-        
-        // Desktop style: fill the embedding iframe, which is sized to the
-        // game's native 1080x1920 (9:16) aspect ratio by the host page.
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
+        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
